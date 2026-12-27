@@ -653,10 +653,10 @@ addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 </script>
 <style>
 #ar{position:fixed;inset:0;z-index:999;background:#cfeeff;display:none;flex-direction:column;padding:16px;gap:10px;color:#123;font-family:system-ui,sans-serif}
-#arq{font-size:clamp(1.5rem,3.5vw,3rem);font-weight:800;text-align:center;background:#fff;border-radius:18px;padding:14px}
+#arq{font-size:clamp(1.2rem,2.2vw,2rem);font-weight:800;text-align:center;background:#fff;border-radius:18px;padding:8px;width:100%;max-width:900px;margin:0 auto;box-sizing:border-box}
 #arf{flex:1;position:relative;overflow:hidden}
-#art{position:absolute;top:5%;left:0;right:0;display:grid;gap:3%;padding:0 3%}
-.arc{aspect-ratio:1;justify-self:center;width:100%;max-width:34vh;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:clamp(1.1rem,2.4vw,2.2rem);font-weight:800;padding:2%;box-sizing:border-box;border:3px solid #fff;background:radial-gradient(circle at 30% 25%,#fff 0 7%,transparent 14%),radial-gradient(circle,hsla(var(--c),90%,82%,.55) 45%,hsla(var(--c),85%,58%,.9));box-shadow:inset -8px -10px 24px hsla(var(--c),80%,40%,.35),0 8px 20px #0002;animation:arfl 3s ease-in-out infinite alternate}
+#art{position:absolute;top:12px;left:0;right:0;max-width:1000px;margin:auto;display:grid;gap:3%;padding:0 3%}
+.arc{aspect-ratio:1;justify-self:center;width:100%;max-width:min(20vh,190px);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:clamp(1rem,1.7vw,1.5rem);font-weight:800;padding:2%;box-sizing:border-box;border:3px solid #fff;background:radial-gradient(circle at 30% 25%,#fff 0 7%,transparent 14%),radial-gradient(circle,hsla(var(--c),90%,82%,.55) 45%,hsla(var(--c),85%,58%,.9));box-shadow:inset -8px -10px 24px hsla(var(--c),80%,40%,.35),0 8px 20px #0002;animation:arfl 3s ease-in-out infinite alternate}
 @keyframes arfl{from{translate:0 -8px}to{translate:0 12px}}
 .arc img{max-width:70%;max-height:55%}
 .arc.ok{animation:arpop .45s forwards}@keyframes arpop{40%{scale:1.35;opacity:.9}to{scale:1.7;opacity:0}}
@@ -680,18 +680,18 @@ function show(){const q=list[i];done=false;busy=false;g('arq').textContent='Câu
  g('art').style.gridTemplateColumns='repeat('+opts.length+',1fr)';g('art').replaceChildren(...opts.map((o,k)=>{const d=document.createElement('div');d.className='arc';d.style.setProperty('--c',[200,130,45,320][k]);d.style.animationDelay=(-k*.7)+'s';d.textContent='ABCD'[k]+(o.m?'':'. '+o.t);if(o.m){const m=new Image();m.src=o.m;d.append(m)}return d}));
  g('arsc').textContent='⭐ '+score;g('arm').textContent='';ax=ap=0;draw()}
 function next(){if(busy||!list.length)return;i=(i+1)%list.length;if(!i)score=0;show()}
-function geo(){const f=g('arf').getBoundingClientRect(),W=f.width,H=f.height,ox=W/2,oy=H-90,a=ax*Math.atan2(W*.43,H*.62);return{f,W,H,ox,oy,a,dx:Math.sin(a),dy:-Math.cos(a)}}
+function geo(){const f=g('arf').getBoundingClientRect(),W=f.width,H=f.height,ox=W/2,oy=H-50,a=ax*Math.atan2(Math.min(W,1000)*.41,oy-90);return{f,W,H,ox,oy,a,dx:Math.sin(a),dy:-Math.cos(a)}}
 function hit(G){let best=null;[...g('art').children].forEach((c,k)=>{if(c.classList.contains('no'))return;const r=c.getBoundingClientRect(),cx=r.left+r.width/2-G.f.left-G.ox,cy=r.top+r.height/2-G.f.top-G.oy,t=cx*G.dx+cy*G.dy;if(t>0&&Math.abs(cx*G.dy-cy*G.dx)<r.width*.48&&(!best||t<best.t))best={t,k,c}});return best}
 function draw(fly){const G=geo(),pull=ap*55,deg=G.a*180/Math.PI,at=fly===undefined?-pull:fly,h1=hit(G),end=h1?h1.t-h1.c.offsetWidth*.45:Math.hypot(G.W,G.H);
- const dots=ap>.05&&fly===undefined?`<line x1="0" y1="-80" x2="0" y2="${-end}" stroke="#e65100" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 24"/>`:'';
+ const dots=ap>.05&&fly===undefined?`<line x1="0" y1="-90" x2="0" y2="${-end}" stroke="#e65100" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 24"/>`:'';
  g('arsv').innerHTML=`<g transform="translate(${G.ox} ${G.oy}) rotate(${deg})">${dots}
- <path d="M-90 ${pull*.35} Q0 ${-75-pull*.3} 90 ${pull*.35}" fill="none" stroke="#8d4b1f" stroke-width="14" stroke-linecap="round"/>
+ <g transform="scale(.65)"><path d="M-90 ${pull*.35} Q0 ${-75-pull*.3} 90 ${pull*.35}" fill="none" stroke="#8d4b1f" stroke-width="14" stroke-linecap="round"/>
  <path d="M-90 ${pull*.35} L0 ${fly===undefined?pull:0} L90 ${pull*.35}" fill="none" stroke="#444" stroke-width="3"/>
- <g transform="translate(0 ${-at})"><line x1="0" y1="0" x2="0" y2="-105" stroke="#5d4037" stroke-width="7"/><path d="M0 -130 L-13 -100 L13 -100Z" fill="#455a64"/><path d="M0 -22 L-13 6 L0 -4 L13 6Z" fill="#e53935"/></g></g>`}
+ <g transform="translate(0 ${-at})"><line x1="0" y1="0" x2="0" y2="-105" stroke="#5d4037" stroke-width="7"/><path d="M0 -130 L-13 -100 L13 -100Z" fill="#455a64"/><path d="M0 -22 L-13 6 L0 -4 L13 6Z" fill="#e53935"/></g></g></g>`}
 function aim(x,p){ax=x;ap=p||0;draw()}
 function burst(c){const r=c.getBoundingClientRect();for(let n=0;n<18;n++){const d=document.createElement('i'),a=n/18*6.28,R=r.width*(.6+Math.random()*.5);d.className='ardrop';d.style.cssText='left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px;background:hsl('+n*40+',90%,55%)';document.body.append(d);d.animate([{},{translate:Math.cos(a)*R+'px '+(Math.sin(a)*R+60)+'px',opacity:0}],{duration:800,easing:'ease-out'}).onfinish=()=>d.remove()}}
 function shoot(x,p){if(busy||done)return;if(p<.3){g('arm').textContent='Kéo mạnh hơn nhé!';aim(x,0);return}
- busy=true;ax=x;ap=0;const G=geo(),t=hit(G),end=t?t.t-110:Math.hypot(G.W,G.H),t0=performance.now();
+ busy=true;ax=x;ap=0;const G=geo(),t=hit(G),end=t?t.t-75:Math.hypot(G.W,G.H),t0=performance.now();
  const step=now=>{const d=Math.min(end,(now-t0)*1.8);draw(d);if(d<end)return requestAnimationFrame(step);
   if(!t){g('arm').textContent='Trượt rồi!';send({ok:false});return reset()}
   const ok=opts[t.k].ok;t.c.classList.add(ok?'ok':'no');if(ok){score++;done=true;burst(t.c)}g('arsc').textContent='⭐ '+score;g('arm').textContent=ok?'🎉 Đúng rồi!':'Thử lại nhé!';send({ok});reset()};
@@ -704,7 +704,7 @@ async function connect(){
   u=prompt('Dán địa chỉ trang Vercel của bạn (vd: https://ten-du-an.vercel.app)',u);if(!u)return;u=u.trim().replace(/\/(index\.html|dieukhien\.html)?$/,'');if(!/^https?:/.test(u))u='https://'+u;try{localStorage.setItem('arurl',u)}catch(e){}base=u+'/'}
  try{await load('https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js');await load('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js')}catch(e){g('ars').textContent='Không có mạng';return}
  peer=new Peer('kst-'+Math.random().toString(36).slice(2,9));
- peer.on('open',id=>{g('arc').replaceChildren();new QRCode(g('arc'),{text:base+'?id='+id,width:170,height:170})});
+ peer.on('open',id=>{g('arc').replaceChildren();new QRCode(g('arc'),{text:base+'?id='+id,width:120,height:120})});
  peer.on('error',()=>{g('ars').textContent='Lỗi kết nối, hãy tải lại trang';g('arqr').style.display=''});
  peer.on('connection',c=>{conn=c;c.on('open',()=>{g('arqr').style.display='none'});c.on('close',()=>{g('arqr').style.display=''});
   c.on('data',d=>{if(g('ar').style.display==='none')return;if(d.t==='aim'&&!busy)aim(d.x,d.p);if(d.t==='shoot')shoot(d.x,d.p);if(d.t==='next')next()})})}
