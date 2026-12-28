@@ -491,8 +491,10 @@ async function startCamera(){
  const st=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:location.search.includes('cam=720')?1280:1920},height:{ideal:location.search.includes('cam=720')?720:1080},frameRate:{ideal:30},facingMode:'user'},audio:false});
  video.srcObject=st;await video.play();vw=video.videoWidth;vh=video.videoHeight;
  note('Đang tải mô hình nhận diện tay…');
- const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
- const {HandLandmarker,FilesetResolver}=await import(V+'/vision_bundle.mjs');
+ let V,mod,err;
+ for(const u of ['https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14','https://unpkg.com/@mediapipe/tasks-vision@0.10.14']){try{mod=await import(u+'/vision_bundle.mjs');V=u;break}catch(e){err=e}}
+ if(!mod)throw err;
+ const {HandLandmarker,FilesetResolver}=mod;
  const fsr=await FilesetResolver.forVisionTasks(V+'/wasm');
  const mkL=d=>HandLandmarker.createFromOptions(fsr,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:d},runningMode:'VIDEO',numHands:2,minHandDetectionConfidence:.5,minHandPresenceConfidence:.5,minTrackingConfidence:.5});
  let lm;try{lm=await mkL('GPU')}catch(e){lm=await mkL('CPU')}
